@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
@@ -100,41 +101,36 @@ fun RestoreWorkbenchScreen(
                     item = selectedItem,
                     modifier = Modifier.fillMaxSize()
                 )
-                // Overlay info & quick save on selected item
+                // Compact metadata bar outside face area (bottom-end)
                 if (selectedItem.status == TaskStatus.SUCCESS) {
                     Surface(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(14.dp),
                         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
-                        tonalElevation = 4.dp,
+                        tonalElevation = 2.dp,
                         modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(12.dp)
+                            .align(Alignment.BottomEnd)
+                            .padding(10.dp)
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            modifier = Modifier.padding(start = 10.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Text(
-                                text = "${selectedItem.inferenceTimeMs} ms · ${selectedItem.usedBackend?.shortLabel ?: ""}",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold
+                                text = "${selectedItem.inferenceTimeMs}ms · ${selectedItem.usedBackend?.shortLabel ?: ""}",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                softWrap = false
                             )
-                            if (selectedItem.facesDetected > 0) {
-                                Text(
-                                    text = stringResource(R.string.faces_count, selectedItem.facesDetected),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
                             FilledTonalIconButton(
                                 onClick = { onExportItem(selectedItem) },
-                                modifier = Modifier.size(30.dp)
+                                modifier = Modifier.size(28.dp)
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.SaveAlt,
                                     contentDescription = stringResource(R.string.cd_save_to_gallery),
-                                    modifier = Modifier.size(16.dp)
+                                    modifier = Modifier.size(15.dp)
                                 )
                             }
                         }
@@ -235,77 +231,72 @@ fun RestoreWorkbenchScreen(
             }
         }
 
-        // 3. Bottom Action Bar
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            FilledTonalButton(
-                onClick = onPickPhotos,
-                modifier = Modifier.weight(1f)
+        // 3. Bottom Action Bar (shown only when queue has items; empty state has its own clean actions)
+        if (items.isNotEmpty()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Rounded.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.btn_add_photos))
-            }
+                FilledTonalIconButton(
+                    onClick = onPickPhotos,
+                    modifier = Modifier.size(44.dp)
+                ) {
+                    Icon(
+                        Icons.Rounded.AddPhotoAlternate,
+                        contentDescription = stringResource(R.string.btn_add_photos),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
 
-            when {
-                summary.isRunning && !summary.isPaused -> {
-                    Button(
-                        onClick = onPauseBatch,
-                        modifier = Modifier.weight(1.3f)
-                    ) {
-                        Icon(Icons.Rounded.Pause, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.btn_pause))
+                when {
+                    summary.isRunning && !summary.isPaused -> {
+                        Button(
+                            onClick = onPauseBatch,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Rounded.Pause, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.btn_pause), maxLines = 1, softWrap = false)
+                        }
+                        OutlinedButton(onClick = onCancelBatch) {
+                            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_cancel), modifier = Modifier.size(18.dp))
+                        }
                     }
-                    OutlinedButton(onClick = onCancelBatch) {
-                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_cancel), modifier = Modifier.size(18.dp))
+                    summary.isRunning && summary.isPaused -> {
+                        Button(
+                            onClick = onResumeBatch,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.btn_resume), maxLines = 1, softWrap = false)
+                        }
+                        OutlinedButton(onClick = onCancelBatch) {
+                            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_cancel), modifier = Modifier.size(18.dp))
+                        }
                     }
-                }
-                summary.isRunning && summary.isPaused -> {
-                    Button(
-                        onClick = onResumeBatch,
-                        modifier = Modifier.weight(1.3f)
-                    ) {
-                        Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.btn_resume))
+                    summary.queued > 0 -> {
+                        Button(
+                            onClick = onStartBatch,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.btn_batch_restore, summary.queued), maxLines = 1, softWrap = false)
+                        }
                     }
-                    OutlinedButton(onClick = onCancelBatch) {
-                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_cancel), modifier = Modifier.size(18.dp))
-                    }
-                }
-                summary.queued > 0 -> {
-                    Button(
-                        onClick = onStartBatch,
-                        modifier = Modifier.weight(1.4f)
-                    ) {
-                        Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.btn_batch_restore, summary.queued))
-                    }
-                }
-                summary.completed > 0 -> {
-                    Button(
-                        onClick = onExportAll,
-                        modifier = Modifier.weight(1.4f)
-                    ) {
-                        Icon(Icons.Rounded.SaveAlt, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.btn_export_all, summary.completed))
-                    }
-                }
-                else -> {
-                    OutlinedButton(
-                        onClick = onLoadSamples,
-                        modifier = Modifier.weight(1.4f)
-                    ) {
-                        Icon(Icons.Rounded.FaceRetouchingNatural, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.btn_builtin_samples))
+                    summary.completed > 0 -> {
+                        Button(
+                            onClick = onExportAll,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Rounded.SaveAlt, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.btn_export_all, summary.completed), maxLines = 1, softWrap = false)
+                        }
                     }
                 }
             }
@@ -320,7 +311,7 @@ private fun EmptyWorkbenchCard(
     modifier: Modifier = Modifier
 ) {
     ElevatedCard(
-        modifier = modifier,
+        modifier = modifier.padding(bottom = 12.dp),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.elevatedCardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow
@@ -329,7 +320,7 @@ private fun EmptyWorkbenchCard(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(24.dp),
+                .padding(horizontal = 28.dp, vertical = 24.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -347,28 +338,37 @@ private fun EmptyWorkbenchCard(
                     )
                 }
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(18.dp))
             Text(
                 text = stringResource(R.string.empty_title),
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
             )
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.empty_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
             )
-            Spacer(Modifier.height(22.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Button(onClick = onPickPhotos) {
-                    Icon(Icons.Rounded.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.btn_pick_photos))
-                }
-                FilledTonalButton(onClick = onLoadSamples) {
-                    Text(stringResource(R.string.btn_load_samples))
-                }
+            Spacer(Modifier.height(28.dp))
+            Button(
+                onClick = onPickPhotos,
+                modifier = Modifier.fillMaxWidth(0.8f)
+            ) {
+                Icon(Icons.Rounded.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.btn_pick_photos), maxLines = 1, softWrap = false)
+            }
+            Spacer(Modifier.height(10.dp))
+            FilledTonalButton(
+                onClick = onLoadSamples,
+                modifier = Modifier.fillMaxWidth(0.8f)
+            ) {
+                Icon(Icons.Rounded.FaceRetouchingNatural, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.btn_load_samples), maxLines = 1, softWrap = false)
             }
         }
     }

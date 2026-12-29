@@ -73,35 +73,34 @@ fun LiveTelemetryPill(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        tonalElevation = 2.dp,
-        shape = RoundedCornerShape(20.dp)
+        tonalElevation = 1.dp,
+        shape = RoundedCornerShape(16.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 10.dp),
+                .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Row(
+                modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 MetricDotLabel("GPU", "${metrics.gpuUsagePercent.roundToInt()}%", gpuColor)
                 MetricDotLabel("CPU", "${metrics.cpuUsagePercent.roundToInt()}%", cpuColor)
-                MetricDotLabel(
-                    "RAM",
-                    "${metrics.systemRamUsedPercent.roundToInt()}% · ${metrics.appMemoryMb.roundToInt()}M",
-                    ramColor
-                )
+                MetricDotLabel("RAM", "${metrics.systemRamUsedPercent.roundToInt()}%", ramColor)
             }
+
+            Spacer(Modifier.width(8.dp))
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = if (modelStatus.actualBackend != ComputeBackend.CPU) {
                         MaterialTheme.colorScheme.tertiaryContainer
                     } else {
@@ -112,20 +111,22 @@ fun LiveTelemetryPill(
                         text = modelStatus.actualBackend.shortLabel,
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        softWrap = false,
                         color = if (modelStatus.actualBackend != ComputeBackend.CPU) {
                             MaterialTheme.colorScheme.onTertiaryContainer
                         } else {
                             MaterialTheme.colorScheme.onSecondaryContainer
                         },
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                     )
                 }
-                Spacer(Modifier.width(4.dp))
+                Spacer(Modifier.width(2.dp))
                 Icon(
                     imageVector = Icons.Rounded.ExpandMore,
                     contentDescription = stringResource(R.string.telemetry_expand_cd),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(18.dp)
+                    modifier = Modifier.size(16.dp)
                 )
             }
         }
@@ -137,20 +138,24 @@ private fun MetricDotLabel(label: String, value: String, dotColor: Color) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
-                .size(8.dp)
+                .size(7.dp)
                 .clip(CircleShape)
                 .background(dotColor)
         )
-        Spacer(Modifier.width(5.dp))
+        Spacer(Modifier.width(4.dp))
         Text(
             text = "$label ",
             style = MaterialTheme.typography.labelSmall,
+            maxLines = 1,
+            softWrap = false,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Text(
             text = value,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            softWrap = false,
             color = MaterialTheme.colorScheme.onSurface
         )
     }
