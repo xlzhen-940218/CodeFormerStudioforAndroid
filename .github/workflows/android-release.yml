@@ -64,6 +64,9 @@ jobs:
             echo "Downloading codeformer.onnx..."
             curl -L --fail -o codeformer.onnx "$ONNX_URL"
             pip install --quiet MNN onnx
+            sudo apt-get update -qq && sudo apt-get install -y -qq execstack
+            SITE_PKG=$(python -c 'import site; print(site.getsitepackages()[0])')
+            find "$SITE_PKG" -maxdepth 2 -name "*mnn*.so" -exec execstack -c {} +
             python tools/export_codeformer_mnn.py --onnx codeformer.onnx --out app/src/main/assets/codeformer_fp16.mnn
             rm -f codeformer.onnx
           fi
