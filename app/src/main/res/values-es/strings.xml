@@ -1,0 +1,106 @@
+<resources>
+    <string name="app_name">CodeFormer Studio</string>
+
+    <string name="tab_workbench">Taller</string>
+    <string name="tab_gallery">Galería (%1$d)</string>
+    <string name="tab_engine">Motor</string>
+
+    <string name="telemetry_expand_cd">Expandir monitor de hardware</string>
+    <string name="telemetry_sheet_title">Monitor de Hardware en Tiempo Real</string>
+    <string name="telemetry_thermal">Térmica: %1$s</string>
+    <string name="telemetry_gpu_title">Uso de GPU (%1$s)</string>
+    <string name="telemetry_gpu_sub">Backend: %1$s</string>
+    <string name="telemetry_cpu_title">Uso de CPU (Proceso)</string>
+    <string name="telemetry_cpu_freq">Frec. máx.: %1$d MHz</string>
+    <string name="telemetry_cpu_multi">Multinúcleo activo</string>
+    <string name="telemetry_ram_title">RAM del Sistema y App</string>
+    <string name="telemetry_ram_sub">Sistema %1$.1f / %2$.1f GB · Heap Java %3$.0f MB</string>
+    <string name="gpu_source_sysfs">Nodo Hardware</string>
+    <string name="gpu_source_engine">Actividad Motor</string>
+    <string name="thermal_normal">Normal</string>
+    <string name="thermal_light">Tibio</string>
+    <string name="thermal_moderate">Moderado</string>
+    <string name="thermal_severe">Limitado</string>
+    <string name="thermal_critical">Crítico</string>
+
+    <string name="label_before">Antes</string>
+    <string name="label_after">Después</string>
+    <string name="cd_drag_compare">Arrastrar para comparar</string>
+
+    <string name="empty_title">Restauración Facial CodeFormer AI</string>
+    <string name="empty_subtitle">Importación por lotes, aceleración GPU local y comparación interactiva Antes/Después</string>
+    <string name="btn_pick_photos">Elegir Fotos</string>
+    <string name="btn_load_samples">17 Muestras</string>
+    <string name="btn_add_photos">Añadir Fotos</string>
+    <string name="btn_builtin_samples">Muestras</string>
+    <string name="btn_batch_restore">Restaurar (%1$d)</string>
+    <string name="btn_pause">Pausar</string>
+    <string name="btn_resume">Reanudar</string>
+    <string name="btn_export_all">Exportar Todo (%1$d)</string>
+    <string name="cd_cancel">Cancelar</string>
+    <string name="cd_clear_queue">Vaciar cola</string>
+    <string name="cd_save_to_gallery">Guardar en galería</string>
+    <string name="faces_count">%1$d rostro(s)</string>
+    <string name="status_paused">En pausa (%1$d/%2$d)</string>
+    <string name="status_running">Restaurando %1$d/%2$d</string>
+    <string name="status_done">Completado (%1$d)</string>
+    <string name="status_queued">En cola (%1$d/%2$d)</string>
+    <string name="avg_ms">Prom. %1$dms</string>
+    <string name="eta_sec"> · Rest. %1$ds</string>
+
+    <string name="gallery_empty_title">Aún no hay fotos restauradas</string>
+    <string name="gallery_empty_subtitle">Los resultados completados en el Taller aparecerán aquí</string>
+    <string name="gallery_count">%1$d Fotos Restauradas</string>
+    <string name="btn_export_all_gallery">Exportar Todo</string>
+
+    <string name="section_backend">Backend de Aceleración Hardware</string>
+    <string name="detected_gpu">GPU detectada: %1$s</string>
+    <string name="section_params">Inferencia y Procesamiento</string>
+    <string name="switch_fp16_title">GPU Media Precisión FP16</string>
+    <string name="switch_fp16_sub">Reduce la VRAM a la mitad y mejora el rendimiento OpenCL/Vulkan</string>
+    <string name="switch_face_title">Detección Facial Automática (ML Kit)</string>
+    <string name="switch_face_sub">Recorta rostros automáticamente, los restaura y los fusiona con suavizado</string>
+    <string name="label_fidelity">Peso de Fidelidad (w)</string>
+    <string name="fidelity_low">0.0 Alta Calidad</string>
+    <string name="fidelity_high">1.0 Alta Fidelidad</string>
+    <string name="section_export">Formato de Exportación</string>
+    <string name="export_png">PNG Sin Pérdida</string>
+    <string name="export_jpeg">JPEG Alta</string>
+    <string name="section_models">Gestión de Modelos</string>
+    <string name="model_mnn_name">Modelo GPU (codeformer_fp16.mnn)</string>
+    <string name="model_ptl_name">Modelo CPU Respaldo (codeformer.ptl)</string>
+    <string name="model_ready">Listo</string>
+    <string name="model_missing">Falta</string>
+    <string name="model_mnn_detail">%.1f MB · OpenCL / Vulkan GPU</string>
+    <string name="model_mnn_missing">No instalado · Importa un modelo .mnn</string>
+    <string name="model_ptl_detail">%.1f MB · CPU XNNPACK integrada</string>
+    <string name="model_ptl_missing">No detectado · Puedes importar codeformer.ptl</string>
+    <string name="btn_import_model">Importar Modelo (.mnn / .ptl)</string>
+
+    <string name="notif_channel_name">Servicio de Inferencia IA y Progreso</string>
+    <string name="notif_channel_desc">Mantiene la inferencia GPU/CPU activa en segundo plano</string>
+    <string name="notif_title">Servicio CodeFormer AI</string>
+    <string name="notif_starting">Iniciando servicio de inferencia...</string>
+    <string name="notif_loading_model">Cargando modelo CodeFormer...</string>
+    <string name="notif_ready">Motor listo · %1$s</string>
+    <string name="notif_switching">Cambiando a %1$s...</string>
+    <string name="notif_importing">Importando archivo de modelo...</string>
+    <string name="notif_preparing">Preparando motor por lotes...</string>
+    <string name="notif_paused">Restauración en pausa</string>
+    <string name="notif_progress">Restaurando (%1$d/%2$d) · %3$s</string>
+    <string name="notif_done">Lote completado (%1$d/%2$d) · %3$s listo</string>
+    <string name="notif_idle_protected">Motor listo · %1$s · Protección en segundo plano</string>
+    <string name="notif_cancelled">Tarea cancelada · %1$s en espera</string>
+    <string name="notif_action_stop">Detener Servicio</string>
+
+    <string name="toast_added_photos">%1$d foto(s) añadida(s) a la cola</string>
+    <string name="toast_added_samples">%1$d muestras integradas importadas</string>
+    <string name="toast_samples_exists">Las muestras ya están en la cola</string>
+    <string name="toast_queue_empty">No hay fotos pendientes en la cola</string>
+    <string name="toast_saved_gallery">Guardado en Pictures/CodeFormer</string>
+    <string name="toast_save_failed">Error al guardar la imagen</string>
+    <string name="toast_exported_count">%1$d foto(s) exportada(s) a la galería</string>
+    <string name="toast_no_new_export">No hay nuevas fotos para exportar</string>
+    <string name="toast_switching_backend">Cambiando a %1$s en segundo plano</string>
+    <string name="toast_importing_model">Importando modelo en el servicio...</string>
+</resources>

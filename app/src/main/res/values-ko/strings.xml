@@ -1,0 +1,106 @@
+<resources>
+    <string name="app_name">CodeFormer Studio</string>
+
+    <string name="tab_workbench">작업실</string>
+    <string name="tab_gallery">갤러리 (%1$d)</string>
+    <string name="tab_engine">엔진 설정</string>
+
+    <string name="telemetry_expand_cd">하드웨어 모니터 펼치기</string>
+    <string name="telemetry_sheet_title">실시간 하드웨어 모니터</string>
+    <string name="telemetry_thermal">발열 상태: %1$s</string>
+    <string name="telemetry_gpu_title">GPU 사용률 (%1$s)</string>
+    <string name="telemetry_gpu_sub">가속 백엔드: %1$s</string>
+    <string name="telemetry_cpu_title">CPU 사용률 (프로세스)</string>
+    <string name="telemetry_cpu_freq">최고 클럭: %1$d MHz</string>
+    <string name="telemetry_cpu_multi">멀티코어 작동 중</string>
+    <string name="telemetry_ram_title">시스템 RAM &amp; 앱 메모리</string>
+    <string name="telemetry_ram_sub">시스템 %1$.1f / %2$.1f GB · Java 힙 %3$.0f MB</string>
+    <string name="gpu_source_sysfs">하드웨어 노드</string>
+    <string name="gpu_source_engine">추론 활성도</string>
+    <string name="thermal_normal">정상</string>
+    <string name="thermal_light">약간 따뜻함</string>
+    <string name="thermal_moderate">발열 주의</string>
+    <string name="thermal_severe">스로틀링</string>
+    <string name="thermal_critical">위험 온도</string>
+
+    <string name="label_before">복원 전</string>
+    <string name="label_after">복원 후</string>
+    <string name="cd_drag_compare">드래그하여 비교</string>
+
+    <string name="empty_title">CodeFormer AI 얼굴 복원</string>
+    <string name="empty_subtitle">다중 사진 일괄 가져오기, 온디바이스 GPU 가속 및 전/후 슬라이드 비교 지원</string>
+    <string name="btn_pick_photos">사진 선택</string>
+    <string name="btn_load_samples">기본 샘플 17장</string>
+    <string name="btn_add_photos">사진 추가</string>
+    <string name="btn_builtin_samples">샘플</string>
+    <string name="btn_batch_restore">일괄 복원 (%1$d)</string>
+    <string name="btn_pause">일시정지</string>
+    <string name="btn_resume">계속하기</string>
+    <string name="btn_export_all">모두 내보내기 (%1$d)</string>
+    <string name="cd_cancel">취소</string>
+    <string name="cd_clear_queue">대기열 비우기</string>
+    <string name="cd_save_to_gallery">갤러리에 저장</string>
+    <string name="faces_count">얼굴 %1$d개</string>
+    <string name="status_paused">일시정지됨 (%1$d/%2$d)</string>
+    <string name="status_running">일괄 복원 중 %1$d/%2$d</string>
+    <string name="status_done">완료 (%1$d장)</string>
+    <string name="status_queued">대기 중 (%1$d/%2$d)</string>
+    <string name="avg_ms">평균 %1$dms</string>
+    <string name="eta_sec"> · 남은 시간 %1$ds</string>
+
+    <string name="gallery_empty_title">복원된 사진이 없습니다</string>
+    <string name="gallery_empty_subtitle">작업실에서 복원이 완료되면 여기에 표시됩니다</string>
+    <string name="gallery_count">복원됨 %1$d장</string>
+    <string name="btn_export_all_gallery">모두 저장</string>
+
+    <string name="section_backend">하드웨어 가속 백엔드</string>
+    <string name="detected_gpu">감지된 GPU: %1$s</string>
+    <string name="section_params">추론 및 이미지 처리 설정</string>
+    <string name="switch_fp16_title">FP16 반정밀도 GPU 추론</string>
+    <string name="switch_fp16_sub">VRAM 사용량을 절반으로 줄이고 OpenCL/Vulkan 속도를 높입니다</string>
+    <string name="switch_face_title">자동 얼굴 감지 및 블렌딩 (ML Kit)</string>
+    <string name="switch_face_sub">전체 사진에서 얼굴을 자동 추출해 복원한 뒤 자연스럽게 합성합니다</string>
+    <string name="label_fidelity">충실도 가중치 (w)</string>
+    <string name="fidelity_low">0.0 고화질 생성</string>
+    <string name="fidelity_high">1.0 원본 충실</string>
+    <string name="section_export">내보내기 형식</string>
+    <string name="export_png">PNG 무손실</string>
+    <string name="export_jpeg">JPEG 고화질</string>
+    <string name="section_models">모델 파일 관리</string>
+    <string name="model_mnn_name">GPU 모델 (codeformer_fp16.mnn)</string>
+    <string name="model_ptl_name">CPU 폴백 모델 (codeformer.ptl)</string>
+    <string name="model_ready">준비됨</string>
+    <string name="model_missing">없음</string>
+    <string name="model_mnn_detail">%.1f MB · OpenCL / Vulkan GPU</string>
+    <string name="model_mnn_missing">미설치 · .mnn 모델을 가져오세요</string>
+    <string name="model_ptl_detail">%.1f MB · 내장 XNNPACK CPU</string>
+    <string name="model_ptl_missing">감지되지 않음 · codeformer.ptl 가져오기 가능</string>
+    <string name="btn_import_model">모델 가져오기 (.mnn / .ptl)</string>
+
+    <string name="notif_channel_name">AI 추론 서비스 및 진행률</string>
+    <string name="notif_channel_desc">백그라운드에서 CodeFormer GPU/CPU 추론을 유지하고 진행률을 표시합니다</string>
+    <string name="notif_title">CodeFormer AI 추론 서비스</string>
+    <string name="notif_starting">추론 서비스 시작 중...</string>
+    <string name="notif_loading_model">CodeFormer 모델 로드 중...</string>
+    <string name="notif_ready">엔진 준비 완료 · %1$s</string>
+    <string name="notif_switching">%1$s(으)로 전환 중...</string>
+    <string name="notif_importing">모델 파일 가져오는 중...</string>
+    <string name="notif_preparing">일괄 추론 엔진 준비 중...</string>
+    <string name="notif_paused">일괄 복원 일시정지됨</string>
+    <string name="notif_progress">복원 중 (%1$d/%2$d) · %3$s</string>
+    <string name="notif_done">일괄 작업 완료 (%1$d/%2$d) · %3$s 대기 중</string>
+    <string name="notif_idle_protected">엔진 준비 완료 · %1$s · 백그라운드 보호 활성</string>
+    <string name="notif_cancelled">작업 취소됨 · %1$s 대기 중</string>
+    <string name="notif_action_stop">서비스 중지</string>
+
+    <string name="toast_added_photos">사진 %1$d장을 대기열에 추가했습니다</string>
+    <string name="toast_added_samples">기본 샘플 %1$d장을 가져왔습니다</string>
+    <string name="toast_samples_exists">기본 샘플이 이미 대기열에 있습니다</string>
+    <string name="toast_queue_empty">대기 중인 사진이 없습니다</string>
+    <string name="toast_saved_gallery">Pictures/CodeFormer에 저장되었습니다</string>
+    <string name="toast_save_failed">저장에 실패했습니다</string>
+    <string name="toast_exported_count">사진 %1$d장을 갤러리에 저장했습니다</string>
+    <string name="toast_no_new_export">내보낼 새 사진이 없습니다</string>
+    <string name="toast_switching_backend">백그라운드에서 %1$s(으)로 전환 중</string>
+    <string name="toast_importing_model">백그라운드 서비스에서 모델을 가져오는 중...</string>
+</resources>

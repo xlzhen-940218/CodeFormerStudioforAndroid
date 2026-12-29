@@ -1,0 +1,106 @@
+<resources>
+    <string name="app_name">CodeFormer Studio</string>
+
+    <string name="tab_workbench">ワークベンチ</string>
+    <string name="tab_gallery">ギャラリー (%1$d)</string>
+    <string name="tab_engine">エンジン設定</string>
+
+    <string name="telemetry_expand_cd">ハードウェアモニターを展開</string>
+    <string name="telemetry_sheet_title">リアルタイムハードウェア監視</string>
+    <string name="telemetry_thermal">温度状態: %1$s</string>
+    <string name="telemetry_gpu_title">GPU 使用率 (%1$s)</string>
+    <string name="telemetry_gpu_sub">バックエンド: %1$s</string>
+    <string name="telemetry_cpu_title">CPU 使用率 (プロセス)</string>
+    <string name="telemetry_cpu_freq">最大周波数: %1$d MHz</string>
+    <string name="telemetry_cpu_multi">マルチコア稼働中</string>
+    <string name="telemetry_ram_title">システムRAM &amp; アプリメモリ</string>
+    <string name="telemetry_ram_sub">システム %1$.1f / %2$.1f GB · Javaヒープ %3$.0f MB</string>
+    <string name="gpu_source_sysfs">ハードウェアノード</string>
+    <string name="gpu_source_engine">推論稼働率</string>
+    <string name="thermal_normal">正常</string>
+    <string name="thermal_light">やや暖かい</string>
+    <string name="thermal_moderate">高温注意</string>
+    <string name="thermal_severe">サーマルスロットリング</string>
+    <string name="thermal_critical">危険温度</string>
+
+    <string name="label_before">修復前</string>
+    <string name="label_after">修復後</string>
+    <string name="cd_drag_compare">ドラッグして比較</string>
+
+    <string name="empty_title">CodeFormer AI 顔修復</string>
+    <string name="empty_subtitle">複数写真の一括インポート、端末内 GPU 高速推論、修復前後の比較に対応</string>
+    <string name="btn_pick_photos">写真を選択</string>
+    <string name="btn_load_samples">内蔵サンプル17枚</string>
+    <string name="btn_add_photos">写真を追加</string>
+    <string name="btn_builtin_samples">サンプル</string>
+    <string name="btn_batch_restore">一括修復 (%1$d)</string>
+    <string name="btn_pause">一時停止</string>
+    <string name="btn_resume">再開</string>
+    <string name="btn_export_all">すべて書き出し (%1$d)</string>
+    <string name="cd_cancel">キャンセル</string>
+    <string name="cd_clear_queue">キューをクリア</string>
+    <string name="cd_save_to_gallery">アルバムに保存</string>
+    <string name="faces_count">%1$d 人の顔</string>
+    <string name="status_paused">一時停止中 (%1$d/%2$d)</string>
+    <string name="status_running">一括修復中 %1$d/%2$d</string>
+    <string name="status_done">完了 (%1$d 枚)</string>
+    <string name="status_queued">待機中 (%1$d/%2$d)</string>
+    <string name="avg_ms">平均 %1$dms</string>
+    <string name="eta_sec"> · 残り %1$ds</string>
+
+    <string name="gallery_empty_title">修復済みの写真はありません</string>
+    <string name="gallery_empty_subtitle">ワークベンチで修復が完了するとここに表示されます</string>
+    <string name="gallery_count">修復済み %1$d 枚</string>
+    <string name="btn_export_all_gallery">すべて保存</string>
+
+    <string name="section_backend">ハードウェアアクセラレーション</string>
+    <string name="detected_gpu">検出された GPU: %1$s</string>
+    <string name="section_params">推論・画像処理設定</string>
+    <string name="switch_fp16_title">FP16 半精度 GPU 推論</string>
+    <string name="switch_fp16_sub">VRAM 使用量を半減し OpenCL/Vulkan 速度を向上</string>
+    <string name="switch_face_title">自動顔検出・合成 (ML Kit)</string>
+    <string name="switch_face_sub">写真全体の顔を自動切り出しして修復し自然に合成します</string>
+    <string name="label_fidelity">忠実度ウェイト (w)</string>
+    <string name="fidelity_low">0.0 高画質再構成</string>
+    <string name="fidelity_high">1.0 高忠実度復元</string>
+    <string name="section_export">書き出し形式</string>
+    <string name="export_png">PNG ロスレス</string>
+    <string name="export_jpeg">JPEG 高画質</string>
+    <string name="section_models">モデル管理</string>
+    <string name="model_mnn_name">GPU モデル (codeformer_fp16.mnn)</string>
+    <string name="model_ptl_name">CPU フォールバック (codeformer.ptl)</string>
+    <string name="model_ready">準備完了</string>
+    <string name="model_missing">未導入</string>
+    <string name="model_mnn_detail">%.1f MB · OpenCL / Vulkan GPU</string>
+    <string name="model_mnn_missing">未導入 · .mnn モデルをインポートしてください</string>
+    <string name="model_ptl_detail">%.1f MB · 内蔵 XNNPACK CPU</string>
+    <string name="model_ptl_missing">未検出 · codeformer.ptl をインポート可能</string>
+    <string name="btn_import_model">モデルをインポート (.mnn / .ptl)</string>
+
+    <string name="notif_channel_name">AI 推論サービスと進捗</string>
+    <string name="notif_channel_desc">バックグラウンドでの GPU/CPU 推論を維持し進捗を表示します</string>
+    <string name="notif_title">CodeFormer AI 推論サービス</string>
+    <string name="notif_starting">推論サービスを起動中...</string>
+    <string name="notif_loading_model">CodeFormer モデルを読み込み中...</string>
+    <string name="notif_ready">エンジン準備完了 · %1$s</string>
+    <string name="notif_switching">%1$s に切り替え中...</string>
+    <string name="notif_importing">モデルファイルをインポート中...</string>
+    <string name="notif_preparing">一括推論エンジンを準備中...</string>
+    <string name="notif_paused">一括修復を一時停止中</string>
+    <string name="notif_progress">修復中 (%1$d/%2$d) · %3$s</string>
+    <string name="notif_done">一括タスク完了 (%1$d/%2$d) · %3$s 待機中</string>
+    <string name="notif_idle_protected">エンジン準備完了 · %1$s · バックグラウンド保護中</string>
+    <string name="notif_cancelled">タスクキャンセル · %1$s 待機中</string>
+    <string name="notif_action_stop">サービス停止</string>
+
+    <string name="toast_added_photos">%1$d 枚の写真をキューに追加しました</string>
+    <string name="toast_added_samples">内蔵サンプル %1$d 枚を読み込みました</string>
+    <string name="toast_samples_exists">内蔵サンプルはすでにキューにあります</string>
+    <string name="toast_queue_empty">待機中の写真がありません</string>
+    <string name="toast_saved_gallery">Pictures/CodeFormer に保存しました</string>
+    <string name="toast_save_failed">保存に失敗しました</string>
+    <string name="toast_exported_count">%1$d 枚の写真をアルバムに保存しました</string>
+    <string name="toast_no_new_export">書き出し可能な新しい写真はありません</string>
+    <string name="toast_switching_backend">バックグラウンドで %1$s に切り替え中</string>
+    <string name="toast_importing_model">バックグラウンドサービスでモデルをインポート中...</string>
+</resources>
